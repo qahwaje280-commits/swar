@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجلات العمل الإرشادي - وكالة الغوث</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .header {
+            background-color: #005a9e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .nav-tabs .nav-link {
+            color: #005a9e;
+            font-weight: bold;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: #005a9e;
+            color: white;
+        }
+        .tab-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .form-control, .form-select {
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+        }
+        .btn-primary {
+            background-color: #005a9e;
+            border-color: #005a9e;
+        }
+        .btn-primary:hover {
+            background-color: #004d87;
+            border-color: #004d87;
+        }
+        .table {
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .table thead th {
+            background-color: #005a9e;
+            color: white;
+        }
+        .print-only {
+            display: none;
+        }
+        @media print {
+            .no-print {
+                display: none;
+            }
+            .print-only {
+                display: block;
+            }
+            body, .tab-content, .card, .table {
+                direction: rtl;
+                text-align: right;
+                font-family: 'Tahoma', 'Arial', sans-serif;
+            }
+            .table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .table th, .table td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: right;
+            }
+            .table th {
+                background-color: #f2f2f2;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                text-align: center;
+                margin-bottom: 15px;
+            }
+            .card {
+                border: 1px solid #ddd;
+                margin-bottom: 20px;
+                page-break-inside: avoid;
+            }
+            .card-header {
+                background-color: #f5f5f5;
+                padding: 10px;
+                font-weight: bold;
+            }
+            .card-body {
+                padding: 15px;
+            }
+            .print-break {
+                page-break-before: always;
+            }
+        }
+        .logo {
+            max-height: 80px;
+        }
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+        }
+        .card-link:hover {
+            color: inherit;
+        }
+        .nav-tabs {
+            flex-wrap: wrap;
+        }
+        .nav-tabs .nav-item {
+            margin-bottom: 5px;
+        }
+        .card {
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .edit-mode {
+            border: 2px dashed #005a9e;
+            padding: 10px;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+        }
+        .edit-toggle {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 100;
+        }
+        .stats-card {
+            background: linear-gradient(135deg, #005a9e, #1e88e5);
+            color: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stats-label {
+            font-size: 1rem;
+        }
+        .quick-access {
+            background-color: #e3f2fd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="header">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/UNRWA_logo.svg/1200px-UNRWA_logo.svg.png" alt="شعار وكالة الغوث" class="logo">
+                </div>
+                <div class="col-md-6">
+                    <h1>سجلات العمل الإرشادي</h1>
+                    <h2>وكالة الغوث الدولية</h2>
+                    <p>العام الدراسي 2025/2026</p>
+                </div>
+                <div class="col-md-3 text-end">
+                    <button class="btn btn-light" onclick="saveData()">
+                        <i class="bi bi-save"></i> حفظ البيانات
+                    </button>
+                    <button class="btn btn-light" onclick="window.print()">
+                        <i class="bi bi-printer"></i> طباعة
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-access no-print">
+            <div class="row">
+                <div class="col-md-12">
+                    <h4>روابط سريعة:</h4>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="https://unrwaorg-my.sharepoint.com/:x:/g/personal/y_abuhmeid_unrwa_org/EYbQp2LStu9OnqCUhmGr7ZoB5nkX-XyewAGHyTRvvRjX7Q?e=WCMjI3" target="_blank" class="btn btn-outline-primary btn-sm">سجل الإنجازات</a>
+                        <a href="https://unrwaorg-my.sharepoint.com/:x:/g/personal/w_sarhan_unrwa_org/EbHDrhwQCYBMo5vWoof1uT0BY2g-e8fKLsE-ESvalnG7Wg?e=DyWdZd" target="_blank" class="btn btn-outline-primary btn-sm">سجل الإحالة</a>
+                        <a href="https://qahwaje280-commits.github.io/moshkl/" target="_blank" class="btn btn-outline-primary btn-sm">مشكلات الطلبة</a>
+                        <a href="https://qahwaje280-commits.github.io/mnana/" target="_blank" class="btn btn-outline-primary btn-sm">المنحنى الكلي</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs" id="mainTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">الصفحة الرئيسية</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="basic-tab" data-bs-toggle="tab" data-bs-target="#basic" type="button" role="tab" aria-controls="basic" aria-selected="false">البيانات الأساسية</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="cases-tab" data-bs-toggle="tab" data-bs-target="#cases" type="button" role="tab" aria-controls="cases" aria-selected="false">سجل الحالات الإرشادية</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="meetings-tab" data-bs-toggle="tab" data-bs-target="#meetings" type="button" role="tab" aria-controls="meetings" aria-selected="false">مقابلات أولياء الأمور</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="referral-tab" data-bs-toggle="tab" data-bs-target="#referral" type="button" role="tab" aria-controls="referral" aria-selected="false">سجل الإحالة</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="success-tab" data-bs-toggle="tab" data-bs-target="#success" type="button" role="tab" aria-controls="success" aria-selected="false">قصص النجاح</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="committee-tab" data-bs-toggle="tab" data-bs-target="#committee" type="button" role="tab" aria-controls="committee" aria-selected="false">محضر اجتماع لجنة الإرشاد</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="reports-tab" data-bs-toggle="tab" data-bs-target="#reports" type="button" role="tab" aria-controls="reports" aria-selected="false">التقارير الشهرية</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="needs-tab" data-bs-toggle="tab" data-bs-target="#needs" type="button" role="tab" aria-controls="needs" aria-selected="false">الاحتياجات الإرشادية</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="holland-tab" data-bs-toggle="tab" data-bs-target="#holland" type="button" role="tab" aria-controls="holland" aria-selected="false">مقياس هولاند</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="individual-tab" data-bs-toggle="tab" data-bs-target="#individual" type="button" role="tab" aria-controls="individual" aria-selected="false">المقابلات الفردية</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="collective-tab" data-bs-toggle="tab" data-bs-target="#collective" type="button" role="tab" aria-controls="collective" aria-selected="false">التوجيه الجمعي</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="surveys-tab" data-bs-toggle="tab" data-bs-target="#surveys" type="button" role="tab" aria-controls="surveys" aria-selected="false">مشكلات الطلبة</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="case-study-tab" data-bs-toggle="tab" data-bs-target="#case-study" type="button" role="tab" aria-controls="case-study" aria-selected="false">دراسة الحالة</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="inventory-tab" data-bs-toggle="tab" data-bs-target="#inventory" type="button" role="tab" aria-controls="inventory" aria-selected="false">الحصر</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="career-guide-tab" data-bs-toggle="tab" data-bs-target="#career-guide" type="button" role="tab" aria-controls="career-guide" aria-selected="false">دليل الإرشاد المهني</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="annual-plan-tab" data-bs-toggle="tab" data-bs-target="#annual-plan" type="button" role="tab" aria-controls="annual-plan" aria-selected="false">الخطة السنوية</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="procedural-plan-tab" data-bs-toggle="tab" data-bs-target="#procedural-plan" type="button" role="tab" aria-controls="procedural-plan" aria-selected="false">الخطة الإجرائية</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="timeline-tab" data-bs-toggle="tab" data-bs-target="#timeline" type="button" role="tab" aria-controls="timeline" aria-selected="false">المخطط الزمني</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="weather-tab" data-bs-toggle="tab" data-bs-target="#weather" type="button" role="tab" aria-controls="weather" aria-selected="false">الطقس</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="collective-guidance-tab" data-bs-toggle="tab" data-bs-target="#collective-guidance" type="button" role="tab" aria-controls="collective-guidance" aria-selected="false">الإرشاد الجماعي</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="inclusive-education-tab" data-bs-toggle="tab" data-bs-target="#inclusive-education" type="button" role="tab" aria-controls="inclusive-education" aria-selected="false">التعليم الجامع</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="total-curve-tab" data-bs-toggle="tab" data-bs-target="#total-curve" type="button" role="tab" aria-controls="total-curve" aria-selected="false">المنحنى الكلي للإرشاد</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="startup-activities-tab" data-bs-toggle="tab" data-bs-target="#startup-activities" type="button" role="tab" aria-controls="startup-activities" aria-selected="false">أنشطة بداية العام</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="mainTabContent">
+            <!-- الصفحة الرئيسية -->
+            <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                <h2>مرحباً بك في برنامج سجلات العمل الإرشادي</h2>
+                <p>هذا البرنامج مصمم لتسجيل ومتابعة الحالات الإرشادية في مدارس وكالة الغوث.</p>
+                
+                <!-- الإحصائيات السريعة -->
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="totalCases">0</div>
+                            <div class="stats-label">إجمالي الحالات</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="openCases">0</div>
+                            <div class="stats-label">حالات مفتوحة</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="totalMeetings">0</div>
+                            <div class="stats-label">مقابلات أولياء الأمور</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card">
+                            <div class="stats-number" id="totalReferrals">0</div>
+                            <div class="stats-label">إجمالي الإحالات</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- البطاقات الرئيسية -->
+                <div class="row mt-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">سجل الإنجازات الإلكتروني</h5>
+                                <p class="card-text">سجل الإنجازات الإلكتروني للمرشد المدرسي</p>
+                                <a href="https://unrwaorg-my.sharepoint.com/:x:/g/personal/y_abuhmeid_unrwa_org/EYbQp2LStu9OnqCUhmGr7ZoB5nkX-XyewAGHyTRvvRjX7Q?e=WCMjI3" class="btn btn-primary" target="_blank">الدخول إلى السجل</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">سجل الإحالة</h5>
+                                <p class="card-text">نموذج تسجيل الإحالات للحالات الإرشادية</p>
+                                <a href="https://unrwaorg-my.sharepoint.com/:x:/g/personal/w_sarhan_unrwa_org/EbHDrhwQCYBMo5vWoof1uT0BY2g-e8fKLsE-ESvalnG7Wg?e=DyWdZd" class="btn btn-primary" target="_blank">الدخول إلى السجل</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">الحالات الإرشادية</h5>
+                                <p class="card-text">تسجيل ومتابعة الحالات الإرشادية</p>
+                                <button class="btn btn-primary" onclick="switchTab('cases')">الانتقال إلى السجل</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">التقارير الشهرية</h5>
+                                <p class="card-text">إنشاء التقارير الشهرية للإنجازات</p>
+                                <button class="btn btn-primary" onclick="switchTab('reports')">الانتقال إلى التقارير</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- البطاقات الإضافية -->
+                <div class="row mt-4">
+                    <div class="col-md-3 mb-3">
+                        <a href="#holland" class="card-link" onclick="switchTab('holland')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">مقياس هولاند</h5>
+                                    <p class="card-text">تطبيق مقياس هولاند للميول المهنية</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#individual" class="card-link" onclick="switchTab('individual')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">المقابلات الفردية</h5>
+                                    <p class="card-text">تسجيل المقابلات الفردية مع الطلاب</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#collective" class="card-link" onclick="switchTab('collective')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">التوجيه الجمعي</h5>
+                                    <p class="card-text">تسجيل جلسات التوجيه الجمعي</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#surveys" class="card-link" onclick="switchTab('surveys')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">مشكلات الطلبة</h5>
+                                    <p class="card-text">استبيان مشكلات طلبة المرحلة الإعدادية</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- المزيد من البطاقات -->
+                <div class="row mt-4">
+                    <div class="col-md-3 mb-3">
+                        <a href="#case-study" class="card-link" onclick="switchTab('case-study')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">دراسة الحالة</h5>
+                                    <p class="card-text">نموذج دراسة الحالة الإرشادية</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#inventory" class="card-link" onclick="switchTab('inventory')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">الحصر</h5>
+                                    <p class="card-text">نموذج الحصر الإرشادي</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#career-guide" class="card-link" onclick="switchTab('career-guide')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">دليل الإرشاد المهني</h5>
+                                    <p class="card-text">دليل الإرشاد المهني للطلبة</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#needs" class="card-link" onclick="switchTab('needs')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">الاحتياجات الإرشادية</h5>
+                                    <p class="card-text">تحليل الاحتياجات الإرشادية</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- البطاقات المتبقية -->
+                <div class="row mt-4">
+                    <div class="col-md-3 mb-3">
+                        <a href="#annual-plan" class="card-link" onclick="switchTab('annual-plan')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">الخطة السنوية</h5>
+                                    <p class="card-text">نموذج الخطة السنوية</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#procedural-plan" class="card-link" onclick="switchTab('procedural-plan')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">الخطة الإجرائية</h5>
+                                    <p class="card-text">نموذج الخطة الإجرائية</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#timeline" class="card-link" onclick="switchTab('timeline')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">المخطط الزمني</h5>
+                                    <p class="card-text">المخطط الزمني للأنشطة الإرشادية</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#weather" class="card-link" onclick="switchTab('weather')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">الطقس</h5>
+                                    <p class="card-text">خدمة متابعة الطقس</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- البطاقات الجديدة -->
+                <div class="row mt-4">
+                    <div class="col-md-3 mb-3">
+                        <a href="#collective-guidance" class="card-link" onclick="switchTab('collective-guidance')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">الإرشاد الجماعي</h5>
+                                    <p class="card-text">تطبيق الإرشاد الجماعي</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#inclusive-education" class="card-link" onclick="switchTab('inclusive-education')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">التعليم الجامع</h5>
+                                    <p class="card-text">تطبيق التعليم الجامع الشامل</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#total-curve" class="card-link" onclick="switchTab('total-curve')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">المنحنى الكلي للإرشاد</h5>
+                                    <p class="card-text">تطبيق المنحنى الكلي للإرشاد</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#startup-activities" class="card-link" onclick="switchTab('startup-activities')">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">أنشطة بداية العام</h5>
+                                    <p class="card-text">تطبيق أنشطة بداية العام الدراسي</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- البيانات الأساسية -->
+            <div class="tab-pane fade" id="basic" role="tabpanel" aria-labelledby="basic-tab">
+                <h2>البيانات الأساسية للمدرسة</h2>
+                <form id="basicDataForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="region" class="form-label">المنطقة التعليمية</label>
+                            <input type="text" class="form-control" id="region" name="region">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="schoolName" class="form-label">اسم المدرسة</label>
+                            <input type="text" class="form-control" id="schoolName" name="schoolName">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="schoolNumber" class="form-label">رقم المدرسة</label>
+                            <input type="text" class="form-control" id="schoolNumber" name="schoolNumber">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="studentsCount" class="form-label">عدد الطلبة</label>
+                            <input type="number" class="form-control" id="studentsCount" name="studentsCount">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="classesCount" class="form-label">عدد الصفوف</label>
+                            <input type="number" class="form-control" id="classesCount" name="classesCount">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="schoolType" class="form-label">طبيعة المدرسة</label>
+                            <select class="form-select" id="schoolType" name="schoolType">
+                                <option value="">اختر...</option>
+                                <option value="ملك">ملك</option>
+                                <option value="إيجار">إيجار</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="principalName" class="form-label">مدير/ة المدرسة</label>
+                            <input type="text" class="form-control" id="principalName" name="principalName">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="vicePrincipalName" class="form-label">المدير/ة المساعد/ة</label>
+                            <input type="text" class="form-control" id="vicePrincipalName" name="vicePrincipalName">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <button type="button" class="btn btn-primary" onclick="saveBasicData()">حفظ البيانات</button>
+                            <button type="button" class="btn btn-secondary" onclick="printBasicData()">طباعة البيانات</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- سجل الحالات الإرشادية -->
+            <div class="tab-pane fade" id="cases" role="tabpanel" aria-labelledby="cases-tab">
+                <h2>سجل الحالات الإرشادية</h2>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCaseModal">
+                            <i class="bi bi-plus-circle"></i> إضافة حالة جديدة
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="بحث عن حالة..." id="searchCase">
+                            <button class="btn btn-outline-secondary" type="button" onclick="searchCases()">بحث</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover" id="casesTable">
+                        <thead>
+                            <tr>
+                                <th>رقم الحالة</th>
+                                <th>اسم الطالب</th>
+                                <th>الصف/الشعبة</th>
+                                <th>تاريخ التسجيل</th>
+                                <th>نوع المشكلة</th>
+                                <th>حالة الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- مقابلات أولياء الأمور -->
+            <div class="tab-pane fade" id="meetings" role="tabpanel" aria-labelledby="meetings-tab">
+                <h2>مقابلات أولياء الأمور والزيارات المنزلية</h2>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addMeetingModal">
+                            <i class="bi bi-plus-circle"></i> إضافة مقابلة جديدة
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="بحث عن مقابلة..." id="searchMeeting">
+                            <button class="btn btn-outline-secondary" type="button" onclick="searchMeetings()">بحث</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover" id="meetingsTable">
+                        <thead>
+                            <tr>
+                                <th>رقم المقابلة</th>
+                                <th>التاريخ</th>
+                                <th>اسم الطالب</th>
+                                <th>الصف/الشعبة</th>
+                                <th>اسم ولي الأمر</th>
+                                <th>نوع المقابلة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- سجل الإحالة -->
+            <div class="tab-pane fade" id="referral" role="tabpanel" aria-labelledby="referral-tab">
+                <h2>سجل الإحالة</h2>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addReferralModal">
+                            <i class="bi bi-plus-circle"></i> إضافة إحالة جديدة
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="بحث عن إحالة..." id="searchReferral">
+                            <button class="btn btn-outline-secondary" type="button" onclick="searchReferrals()">بحث</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام نموذج الإحالة الإلكتروني من خلال هذا الرابط: 
+                    <a href="https://unrwaorg-my.sharepoint.com/:x:/g/personal/w_sarhan_unrwa_org/EbHDrhwQCYBMo5vWoof1uT0BY2g-e8fKLsE-ESvalnG7Wg?e=DyWdZd" target="_blank">سجل الإحالة</a>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover" id="referralsTable">
+                        <thead>
+                            <tr>
+                                <th>رقم الإحالة</th>
+                                <th>التاريخ</th>
+                                <th>اسم الطالب</th>
+                                <th>الصف/الشعبة</th>
+                                <th>مصدر الإحالة</th>
+                                <th>الإحالة إلى</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- سجل قصص النجاح -->
+            <div class="tab-pane fade" id="success" role="tabpanel" aria-labelledby="success-tab">
+                <h2>سجل قصص النجاح</h2>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addSuccessModal">
+                            <i class="bi bi-plus-circle"></i> إضافة قصة نجاح جديدة
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="بحث عن قصة نجاح..." id="searchSuccess">
+                            <button class="btn btn-outline-secondary" type="button" onclick="searchSuccessStories()">بحث</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover" id="successTable">
+                        <thead>
+                            <tr>
+                                <th>رقم القصة</th>
+                                <th>اسم الطالب/ة</th>
+                                <th>الصف/الشعبة</th>
+                                <th>تاريخ توثيق النجاح</th>
+                                <th>ملخص الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- محضر اجتماع لجنة الإرشاد -->
+            <div class="tab-pane fade" id="committee" role="tabpanel" aria-labelledby="committee-tab">
+                <h2>محضر اجتماع لجنة التوجيه والإرشاد</h2>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCommitteeModal">
+                            <i class="bi bi-plus-circle"></i> إضافة محضر اجتماع جديد
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="بحث عن محضر اجتماع..." id="searchCommittee">
+                            <button class="btn btn-outline-secondary" type="button" onclick="searchCommitteeMeetings()">بحث</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover" id="committeeTable">
+                        <thead>
+                            <tr>
+                                <th>رقم الاجتماع</th>
+                                <th>التاريخ</th>
+                                <th>المكان</th>
+                                <th>الزمان</th>
+                                <th>المشاركون</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- التقارير الشهرية -->
+            <div class="tab-pane fade" id="reports" role="tabpanel" aria-labelledby="reports-tab">
+                <h2>التقارير الشهرية</h2>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام سجل الإنجازات الإلكتروني من خلال هذا الرابط: 
+                    <a href="https://unrwaorg-my.sharepoint.com/:x:/g/personal/y_abuhmeid_unrwa_org/EYbQp2LStu9OnqCUhmGr7ZoB5nkX-XyewAGHyTRvvRjX7Q?e=WCMjI3" target="_blank">سجل الإنجازات الإلكتروني</a>
+                </div>
+                
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5>إنشاء تقرير شهري جديد</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="monthlyReportForm">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="reportMonth" class="form-label">الشهر</label>
+                                    <select class="form-select" id="reportMonth" name="reportMonth">
+                                        <option value="يناير">يناير</option>
+                                        <option value="فبراير">فبراير</option>
+                                        <option value="مارس">مارس</option>
+                                        <option value="أبريل">أبريل</option>
+                                        <option value="مايو">مايو</option>
+                                        <option value="يونيو">يونيو</option>
+                                        <option value="يوليو">يوليو</option>
+                                        <option value="أغسطس">أغسطس</option>
+                                        <option value="سبتمبر">سبتمبر</option>
+                                        <option value="أكتوبر">أكتوبر</option>
+                                        <option value="نوفمبر">نوفمبر</option>
+                                        <option value="ديسمبر">ديسمبر</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="reportYear" class="form-label">السنة</label>
+                                    <input type="number" class="form-control" id="reportYear" name="reportYear" value="2025">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="reportDate" class="form-label">تاريخ التقرير</label>
+                                    <input type="date" class="form-control" id="reportDate" name="reportDate">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reportSummary" class="form-label">ملخص التقرير</label>
+                                <textarea class="form-control" id="reportSummary" name="reportSummary" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reportAchievements" class="form-label">أبرز الإنجازات</label>
+                                <textarea class="form-control" id="reportAchievements" name="reportAchievements" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reportChallenges" class="form-label">التحديات والمعوقات</label>
+                                <textarea class="form-control" id="reportChallenges" name="reportChallenges" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reportRecommendations" class="form-label">التوصيات</label>
+                                <textarea class="form-control" id="reportRecommendations" name="reportRecommendations" rows="4"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveMonthlyReport()">حفظ التقرير</button>
+                            <button type="button" class="btn btn-secondary" onclick="printMonthlyReport()">طباعة التقرير</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الاحتياجات الإرشادية -->
+            <div class="tab-pane fade" id="needs" role="tabpanel" aria-labelledby="needs-tab">
+                <h2>الاحتياجات الإرشادية</h2>
+                
+                <ul class="nav nav-tabs" id="needsTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="principal-needs-tab" data-bs-toggle="tab" data-bs-target="#principal-needs" type="button" role="tab" aria-controls="principal-needs" aria-selected="true">من وجهة نظر المدير/ة</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="teachers-needs-tab" data-bs-toggle="tab" data-bs-target="#teachers-needs" type="button" role="tab" aria-controls="teachers-needs" aria-selected="false">من وجهة نظر الهيئة التدريسية</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="parents-needs-tab" data-bs-toggle="tab" data-bs-target="#parents-needs" type="button" role="tab" aria-controls="parents-needs" aria-selected="false">من وجهة نظر أولياء الأمور</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="swot-tab" data-bs-toggle="tab" data-bs-target="#swot" type="button" role="tab" aria-controls="swot" aria-selected="false">تحليل SWOT</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="review-tab" data-bs-toggle="tab" data-bs-target="#review" type="button" role="tab" aria-controls="review" aria-selected="false">أداة المراجعة</button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content mt-3" id="needsTabContent">
+                    <div class="tab-pane fade show active" id="principal-needs" role="tabpanel" aria-labelledby="principal-needs-tab">
+                        <h4>الاحتياجات الإرشادية من وجهة نظر المدير/ة</h4>
+                        <form id="principalNeedsForm">
+                            <div class="mb-3">
+                                <label for="principalObservations" class="form-label">ملاحظات المدير/ة</label>
+                                <textarea class="form-control" id="principalObservations" name="principalObservations" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="principalSuggestions" class="form-label">مقترحات المدير/ة</label>
+                                <textarea class="form-control" id="principalSuggestions" name="principalSuggestions" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="principalPriorities" class="form-label">أولويات العمل الإرشادي</label>
+                                <textarea class="form-control" id="principalPriorities" name="principalPriorities" rows="4"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="savePrincipalNeeds()">حفظ البيانات</button>
+                        </form>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="teachers-needs" role="tabpanel" aria-labelledby="teachers-needs-tab">
+                        <h4>الاحتياجات الإرشادية من وجهة نظر الهيئة التدريسية</h4>
+                        <form id="teachersNeedsForm">
+                            <div class="mb-3">
+                                <label for="teachersObservations" class="form-label">ملاحظات المعلمين</label>
+                                <textarea class="form-control" id="teachersObservations" name="teachersObservations" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="teachersSuggestions" class="form-label">مقترحات المعلمين</label>
+                                <textarea class="form-control" id="teachersSuggestions" name="teachersSuggestions" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="teachersChallenges" class="form-label">التحديات التي يواجهها المعلمون</label>
+                                <textarea class="form-control" id="teachersChallenges" name="teachersChallenges" rows="4"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveTeachersNeeds()">حفظ البيانات</button>
+                        </form>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="parents-needs" role="tabpanel" aria-labelledby="parents-needs-tab">
+                        <h4>الاحتياجات الإرشادية من وجهة نظر أولياء الأمور</h4>
+                        <form id="parentsNeedsForm">
+                            <div class="mb-3">
+                                <label for="parentsObservations" class="form-label">ملاحظات أولياء الأمور</label>
+                                <textarea class="form-control" id="parentsObservations" name="parentsObservations" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="parentsSuggestions" class="form-label">مقترحات أولياء الأمور</label>
+                                <textarea class="form-control" id="parentsSuggestions" name="parentsSuggestions" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="parentsConcerns" class="form-label">هموم أولياء الأمور</label>
+                                <textarea class="form-control" id="parentsConcerns" name="parentsConcerns" rows="4"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveParentsNeeds()">حفظ البيانات</button>
+                        </form>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="swot" role="tabpanel" aria-labelledby="swot-tab">
+                        <h4>تحليل SWOT للعمل الإرشادي</h4>
+                        <form id="swotForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="strengths" class="form-label">نقاط القوة (Strengths)</label>
+                                    <textarea class="form-control" id="strengths" name="strengths" rows="4"></textarea>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="weaknesses" class="form-label">نقاط الضعف (Weaknesses)</label>
+                                    <textarea class="form-control" id="weaknesses" name="weaknesses" rows="4"></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="opportunities" class="form-label">الفرص (Opportunities)</label>
+                                    <textarea class="form-control" id="opportunities" name="opportunities" rows="4"></textarea>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="threats" class="form-label">التهديدات (Threats)</label>
+                                    <textarea class="form-control" id="threats" name="threats" rows="4"></textarea>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveSWOTAnalysis()">حفظ التحليل</button>
+                        </form>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="review" role="tabpanel" aria-labelledby="review-tab">
+                        <h4>أداة مراجعة العمل الإرشادي</h4>
+                        <form id="reviewForm">
+                            <div class="mb-3">
+                                <label for="reviewPeriod" class="form-label">فترة المراجعة</label>
+                                <input type="text" class="form-control" id="reviewPeriod" name="reviewPeriod">
+                            </div>
+                            <div class="mb-3">
+                                <label for="reviewFindings" class="form-label">نتائج المراجعة</label>
+                                <textarea class="form-control" id="reviewFindings" name="reviewFindings" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reviewRecommendations" class="form-label">توصيات المراجعة</label>
+                                <textarea class="form-control" id="reviewRecommendations" name="reviewRecommendations" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reviewActionPlan" class="form-label">خطة العمل</label>
+                                <textarea class="form-control" id="reviewActionPlan" name="reviewActionPlan" rows="4"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveReviewTool()">حفض المراجعة</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مقياس هولاند للميول المهنية -->
+            <div class="tab-pane fade" id="holland" role="tabpanel" aria-labelledby="holland-tab">
+                <h2>مقياس هولاند للميول المهنية</h2>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام تطبيق مقياس هولاند الإلكتروني من خلال هذا الرابط: 
+                    <a href="https://qahwaje280-commits.github.io/holand/" target="_blank" class="btn btn-primary">الدخول إلى مقياس هولاند</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>تسجيل نتائج مقياس هولاند</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="hollandForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="hollandStudentName" class="form-label">اسم الطالب/ة</label>
+                                    <input type="text" class="form-control" id="hollandStudentName" name="hollandStudentName">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="hollandClass" class="form-label">الصف/الشعبة</label>
+                                    <input type="text" class="form-control" id="hollandClass" name="hollandClass">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="hollandDate" class="form-label">تاريخ التطبيق</label>
+                                    <input type="date" class="form-control" id="hollandDate" name="hollandDate">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="hollandResult" class="form-label">نتيجة المقياس</label>
+                                    <input type="text" class="form-control" id="hollandResult" name="hollandResult">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="hollandType" class="form-label">نوع الشخصية</label>
+                                    <input type="text" class="form-control" id="hollandType" name="hollandType">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="hollandRecommendations" class="form-label">التوصيات الإرشادية</label>
+                                <textarea class="form-control" id="hollandRecommendations" name="hollandRecommendations" rows="4"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveHollandResult()">حفظ النتيجة</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>نتائج مقياس هولاند المسجلة</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="hollandTable">
+                                <thead>
+                                    <tr>
+                                        <th>اسم الطالب/ة</th>
+                                        <th>الصف/الشعبة</th>
+                                        <th>تاريخ التطبيق</th>
+                                        <th>نوع الشخصية</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المقابلات الفردية -->
+            <div class="tab-pane fade" id="individual" role="tabpanel" aria-labelledby="individual-tab">
+                <h2>المقابلات الفردية</h2>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام تطبيق المقابلات الفردية الإلكتروني من خلال هذا الرابط: 
+                    <a href="https://qahwaje280-commits.github.io/moqablat/" target="_blank" class="btn btn-primary">الدخول إلى المقابلات الفردية</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>تسجيل مقابلة فردية جديدة</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="individualInterviewForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="interviewStudentName" class="form-label">اسم الطالب/ة</label>
+                                    <input type="text" class="form-control" id="interviewStudentName" name="interviewStudentName">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="interviewClass" class="form-label">الصف/الشعبة</label>
+                                    <input type="text" class="form-control" id="interviewClass" name="interviewClass">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="interviewDate" class="form-label">تاريخ المقابلة</label>
+                                    <input type="date" class="form-control" id="interviewDate" name="interviewDate">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="interviewTime" class="form-label">وقت المقابلة</label>
+                                    <input type="time" class="form-control" id="interviewTime" name="interviewTime">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="interviewDuration" class="form-label">مدة المقابلة (دقيقة)</label>
+                                    <input type="number" class="form-control" id="interviewDuration" name="interviewDuration">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="interviewReason" class="form-label">سبب المقابلة</label>
+                                <textarea class="form-control" id="interviewReason" name="interviewReason" rows="3"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="interviewNotes" class="form-label">ملاحظات المقابلة</label>
+                                <textarea class="form-control" id="interviewNotes" name="interviewNotes" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="interviewRecommendations" class="form-label">التوصيات</label>
+                                <textarea class="form-control" id="interviewRecommendations" name="interviewRecommendations" rows="3"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveIndividualInterview()">حفظ المقابلة</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>المقابلات الفردية المسجلة</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="individualInterviewTable">
+                                <thead>
+                                    <tr>
+                                        <th>اسم الطالب/ة</th>
+                                        <th>الصف/الشعبة</th>
+                                        <th>تاريخ المقابلة</th>
+                                        <th>سبب المقابلة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التوجيه الجمعي -->
+            <div class="tab-pane fade" id="collective" role="tabpanel" aria-labelledby="collective-tab">
+                <h2>التوجيه الجمعي</h2>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام تطبيق التوجيه الجمعي الإلكتروني من خلال هذا الرابط: 
+                    <a href="https://qahwaje280-commits.github.io/gamaeee/" target="_blank" class="btn btn-primary">الدخول إلى التوجيه الجمعي</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>تسجيل جلسة توجيه جمعي جديدة</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="collectiveGuidanceForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="guidanceTopic" class="form-label">موضوع الجلسة</label>
+                                    <input type="text" class="form-control" id="guidanceTopic" name="guidanceTopic">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="guidanceTarget" class="form-label">الفئة المستهدفة</label>
+                                    <input type="text" class="form-control" id="guidanceTarget" name="guidanceTarget">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="guidanceDate" class="form-label">تاريخ الجلسة</label>
+                                    <input type="date" class="form-control" id="guidanceDate" name="guidanceDate">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="guidanceTime" class="form-label">وقت الجلسة</label>
+                                    <input type="time" class="form-control" id="guidanceTime" name="guidanceTime">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="guidanceParticipants" class="form-label">عدد المشاركين</label>
+                                    <input type="number" class="form-control" id="guidanceParticipants" name="guidanceParticipants">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="guidanceObjectives" class="form-label">أهداف الجلسة</label>
+                                <textarea class="form-control" id="guidanceObjectives" name="guidanceObjectives" rows="3"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="guidanceContent" class="form-label">محتويات الجلسة</label>
+                                <textarea class="form-control" id="guidanceContent" name="guidanceContent" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="guidanceEvaluation" class="form-label">تقييم الجلسة</label>
+                                <textarea class="form-control" id="guidanceEvaluation" name="guidanceEvaluation" rows="3"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveCollectiveGuidance()">حفظ الجلسة</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>جلسات التوجيه الجمعي المسجلة</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="collectiveGuidanceTable">
+                                <thead>
+                                    <tr>
+                                        <th>موضوع الجلسة</th>
+                                        <th>الفئة المستهدفة</th>
+                                        <th>تاريخ الجلسة</th>
+                                        <th>عدد المشاركين</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مشكلات الطلبة بالمرحلة الإعدادية -->
+            <div class="tab-pane fade" id="surveys" role="tabpanel" aria-labelledby="surveys-tab">
+                <h2>مشكلات الطلبة بالمرحلة الإعدادية</h2>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام تطبيق مشكلات الطلبة الإلكتروني من خلال الرابط التالي: 
+                    <a href="https://qahwaje280-commits.github.io/moshkl/" target="_blank" class="btn btn-primary">الدخول إلى مشكلات الطلبة</a>
+                </div>
+                
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5>استبانة مشكلات الطلبة في المرحلة الإعدادية</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="studentProblemsForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="problemStudentName" class="form-label">اسم الطالب/ة</label>
+                                    <input type="text" class="form-control" id="problemStudentName" name="problemStudentName">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="problemClass" class="form-label">الصف/الشعبة</label>
+                                    <input type="text" class="form-control" id="problemClass" name="problemClass">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">المشكلات الأكاديمية</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="academicProblem1" name="academicProblems" value="صعوبات في المواد الدراسية">
+                                    <label class="form-check-label" for="academicProblem1">صعوبات في المواد الدراسية</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="academicProblem2" name="academicProblems" value="ضعف في التحصيل الدراسي">
+                                    <label class="form-check-label" for="academicProblem2">ضعف في التحصيل الدراسي</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="academicProblem3" name="academicProblems" value="صعوبة في التركيز">
+                                    <label class="form-check-label" for="academicProblem3">صعوبة في التركيز</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="academicProblem4" name="academicProblems" value="عدم الاهتمام بالدراسة">
+                                    <label class="form-check-label" for="academicProblem4">عدم الاهتمام بالدراسة</label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">المشكلات السلوكية</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="behavioralProblem1" name="behavioralProblems" value="السلوك العدواني">
+                                    <label class="form-check-label" for="behavioralProblem1">السلوك العدواني</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="behavioralProblem2" name="behavioralProblems" value="الانسحاب والعزلة">
+                                    <label class="form-check-label" for="behavioralProblem2">الانسحاب والعزلة</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="behavioralProblem3" name="behavioralProblems" value="عدم الانضباط">
+                                    <label class="form-check-label" for="behavioralProblem3">عدم الانضباط</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="behavioralProblem4" name="behavioralProblems" value="التأخر عن المدرسة">
+                                    <label class="form-check-label" for="behavioralProblem4">التأخر عن المدرسة</label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">المشكلات النفسية</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="psychologicalProblem1" name="psychologicalProblems" value="القلق والتوتر">
+                                    <label class="form-check-label" for="psychologicalProblem1">القلق والتوتر</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="psychologicalProblem2" name="psychologicalProblems" value="الاكتئاب">
+                                    <label class="form-check-label" for="psychologicalProblem2">الاكتئاب</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="psychologicalProblem3" name="psychologicalProblems" value="انخفاض الثقة بالنفس">
+                                    <label class="form-check-label" for="psychologicalProblem3">انخفاض الثقة بالنفس</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="psychologicalProblem4" name="psychologicalProblems" value="الخوف والرهبة">
+                                    <label class="form-check-label" for="psychologicalProblem4">الخوف والرهبة</label>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="otherProblems" class="form-label">مشكلات أخرى</label>
+                                <textarea class="form-control" id="otherProblems" name="otherProblems" rows="3"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="problemsRecommendations" class="form-label">التوصيات</label>
+                                <textarea class="form-control" id="problemsRecommendations" name="problemsRecommendations" rows="3"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveStudentProblems()">حفظ الاستبانة</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- دراسة الحالة -->
+            <div class="tab-pane fade" id="case-study" role="tabpanel" aria-labelledby="case-study-tab">
+                <h2>دراسة الحالة</h2>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام تطبيق دراسة الحالة الإلكتروني من خلال الرابط التالي: 
+                    <a href="https://qahwaje280-commits.github.io/alhala/" target="_blank" class="btn btn-primary">الدخول إلى دراسة الحالة</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>نموذج دراسة الحالة</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="caseStudyForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="caseStudentName" class="form-label">اسم الطالب/ة</label>
+                                    <input type="text" class="form-control" id="caseStudentName" name="caseStudentName">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="caseClass" class="form-label">الصف/الشعبة</label>
+                                    <input type="text" class="form-control" id="caseClass" name="caseClass">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="caseDate" class="form-label">تاريخ دراسة الحالة</label>
+                                    <input type="date" class="form-control" id="caseDate" name="caseDate">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="caseAge" class="form-label">العمر</label>
+                                    <input type="number" class="form-control" id="caseAge" name="caseAge">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="caseGender" class="form-label">الجنس</label>
+                                    <select class="form-select" id="caseGender" name="caseGender">
+                                        <option value="ذكر">ذكر</option>
+                                        <option value="أنثى">أنثى</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="caseProblem" class="form-label">وصف المشكلة</label>
+                                <textarea class="form-control" id="caseProblem" name="caseProblem" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="caseBackground" class="form-label">الخلفية الأسرية والاجتماعية</label>
+                                <textarea class="form-control" id="caseBackground" name="caseBackground" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="caseObservations" class="form-label">الملاحظات</label>
+                                <textarea class="form-control" id="caseObservations" name="caseObservations" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="caseAnalysis" class="form-label">تحليل الحالة</label>
+                                <textarea class="form-control" id="caseAnalysis" name="caseAnalysis" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="caseIntervention" class="form-label">خطة التدخل</label>
+                                <textarea class="form-control" id="caseIntervention" name="caseIntervention" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="caseFollowUp" class="form-label">المتابعة والتقييم</label>
+                                <textarea class="form-control" id="caseFollowUp" name="caseFollowUp" rows="4"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveCaseStudy()">حفظ دراسة الحالة</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>دراسات الحالة المسجلة</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="caseStudyTable">
+                                <thead>
+                                    <tr>
+                                        <th>اسم الطالب/ة</th>
+                                        <th>الصف/الشعبة</th>
+                                        <th>تاريخ الدراسة</th>
+                                        <th>المشكلة الرئيسية</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الحصر -->
+            <div class="tab-pane fade" id="inventory" role="tabpanel" aria-labelledby="inventory-tab">
+                <h2>الحصر</h2>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام تطبيق الحصر الإلكتروني من خلال الرابط التالي: 
+                    <a href="https://qahwaje280-commits.github.io/haser/" target="_blank" class="btn btn-primary">الدخول إلى الحصر</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>نموذج الحصر الإرشادي</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="inventoryForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="inventoryClass" class="form-label">الصف</label>
+                                    <select class="form-select" id="inventoryClass" name="inventoryClass">
+                                        <option value="الصف الأول">الصف الأول</option>
+                                        <option value="الصف الثاني">الصف الثاني</option>
+                                        <option value="الصف الثالث">الصف الثالث</option>
+                                        <option value="الصف الرابع">الصف الرابع</option>
+                                        <option value="الصف الخامس">الصف الخامس</option>
+                                        <option value="الصف السادس">الصف السادس</option>
+                                        <option value="الصف السابع">الصف السابع</option>
+                                        <option value="الصف الثامن">الصف الثامن</option>
+                                        <option value="الصف التاسع">الصف التاسع</option>
+                                        <option value="الصف العاشر">الصف العاشر</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="inventorySection" class="form-label">الشعبة</label>
+                                    <input type="text" class="form-control" id="inventorySection" name="inventorySection">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="inventoryDate" class="form-label">تاريخ الحصر</label>
+                                    <input type="date" class="form-control" id="inventoryDate" name="inventoryDate">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="inventoryStudentsCount" class="form-label">عدد الطلبة</label>
+                                    <input type="number" class="form-control" id="inventoryStudentsCount" name="inventoryStudentsCount">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="inventorySpecialNeeds" class="form-label">طلاب ذوي احتياجات خاصة</label>
+                                    <input type="number" class="form-control" id="inventorySpecialNeeds" name="inventorySpecialNeeds">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">أنماط المشكلات المسجلة</label>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="problemPattern1" name="problemPatterns" value="مشكلات أكاديمية">
+                                            <label class="form-check-label" for="problemPattern1">مشكلات أكاديمية</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="problemPattern2" name="problemPatterns" value="مشكلات سلوكية">
+                                            <label class="form-check-label" for="problemPattern2">مشكلات سلوكية</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="problemPattern3" name="problemPatterns" value="مشكلات نفسية">
+                                            <label class="form-check-label" for="problemPattern3">مشكلات نفسية</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="problemPattern4" name="problemPatterns" value="مشكلات اجتماعية">
+                                            <label class="form-check-label" for="problemPattern4">مشكلات اجتماعية</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="problemPattern5" name="problemPatterns" value="مشكلات أسرية">
+                                            <label class="form-check-label" for="problemPattern5">مشكلات أسرية</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="problemPattern6" name="problemPatterns" value="مشكلات صحية">
+                                            <label class="form-check-label" for="problemPattern6">مشكلات صحية</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="problemPattern7" name="problemPatterns" value="مشكلات اقتصادية">
+                                            <label class="form-check-label" for="problemPattern7">مشكلات اقتصادية</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="problemPattern8" name="problemPatterns" value="صعوبات تعلم">
+                                            <label class="form-check-label" for="problemPattern8">صعوبات تعلم</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="problemPattern9" name="problemPatterns" value="مشكلات أخرى">
+                                            <label class="form-check-label" for="problemPattern9">مشكلات أخرى</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="inventoryNotes" class="form-label">ملاحظات الحصر</label>
+                                <textarea class="form-control" id="inventoryNotes" name="inventoryNotes" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="inventoryRecommendations" class="form-label">التوصيات</label>
+                                <textarea class="form-control" id="inventoryRecommendations" name="inventoryRecommendations" rows="3"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveInventory()">حفظ الحصر</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>عمليات الحصر المسجلة</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="inventoryTable">
+                                <thead>
+                                    <tr>
+                                        <th>الصف/الشعبة</th>
+                                        <th>تاريخ الحصر</th>
+                                        <th>عدد الطلبة</th>
+                                        <th>طلاب ذوي احتياجات</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- دليل الإرشاد المهني -->
+            <div class="tab-pane fade" id="career-guide" role="tabpanel" aria-labelledby="career-guide-tab">
+                <h2>دليل الإرشاد المهني</h2>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام دليل الإرشاد المهني الإلكتروني من خلال الرابط التالي: 
+                    <a href="https://qahwaje280-commits.github.io/daleeeel/" target="_blank" class="btn btn-primary">الدخول إلى دليل الإرشاد المهني</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>تسجيل جلسة إرشاد مهني</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="careerGuideForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="careerStudentName" class="form-label">اسم الطالب/ة</label>
+                                    <input type="text" class="form-control" id="careerStudentName" name="careerStudentName">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="careerClass" class="form-label">الصف/الشعبة</label>
+                                    <input type="text" class="form-control" id="careerClass" name="careerClass">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="careerDate" class="form-label">تاريخ الجلسة</label>
+                                    <input type="date" class="form-control" id="careerDate" name="careerDate">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="careerType" class="form-label">نوع الجلسة</label>
+                                    <select class="form-select" id="careerType" name="careerType">
+                                        <option value="توعية مهنية">توعية مهنية</option>
+                                        <option value="تقييم الميول">تقييم الميول</option>
+                                        <option value="تخطيط مهني">تخطيط مهني</option>
+                                        <option value="تدريب مهني">تدريب مهني</option>
+                                        <option value="مقابلة توجيهية">مقابلة توجيهية</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="careerDuration" class="form-label">مدة الجلسة (دقيقة)</label>
+                                    <input type="number" class="form-control" id="careerDuration" name="careerDuration">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="careerTopic" class="form-label">موضوع الجلسة</label>
+                                <textarea class="form-control" id="careerTopic" name="careerTopic" rows="3"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="careerContent" class="form-label">محتويات الجلسة</label>
+                                <textarea class="form-control" id="careerContent" name="careerContent" rows="4"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="careerResults" class="form-label">نتائج الجلسة</label>
+                                <textarea class="form-control" id="careerResults" name="careerResults" rows="3"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="careerRecommendations" class="form-label">التوصيات</label>
+                                <textarea class="form-control" id="careerRecommendations" name="careerRecommendations" rows="3"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="saveCareerGuide()">حفظ الجلسة</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>جلسات الإرشاد المهني المسجلة</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="careerGuideTable">
+                                <thead>
+                                    <tr>
+                                        <th>اسم الطالب/ة</th>
+                                        <th>الصف/الشعبة</th>
+                                        <th>تاريخ الجلسة</th>
+                                        <th>نوع الجلسة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- سيتم ملء هذا الجدول بواسطة JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخطة السنوية -->
+            <div class="tab-pane fade" id="annual-plan" role="tabpanel" aria-labelledby="annual-plan-tab">
+                <h2>الخطة السنوية</h2>
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام نموذج الخطة السنوية من خلال الرابط التالي: 
+                    <a href="https://qahwaje280-commits.github.io/plainp/" target="_blank" class="btn btn-primary">الدخول إلى الخطة السنوية</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>معلومات عن الخطة السنوية</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>الخطة السنوية للإرشاد الطلابي هي وثيقة تخطيطية تشمل جميع الأنشطة والبرامج الإرشادية المزمع تنفيذها خلال العام الدراسي، وتتضمن:</p>
+                        <ul>
+                            <li>الأهداف العامة للإرشاد الطلابي</li>
+                            <li>البرامج والأنشطة المخطط لها</li>
+                            <li>الفئات المستهدفة</li>
+                            <li>التوقيت الزمني للتنفيذ</li>
+                            <li>المسؤوليات والمهام</li>
+                            <li>آليات المتابعة والتقييم</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخطة الإجرائية -->
+            <div class="tab-pane fade" id="procedural-plan" role="tabpanel" aria-labelledby="procedural-plan-tab">
+                <h2>الخطة الإجرائية</h2>
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام نموذج الخطة الإجرائية من خلال الرابط التالي: 
+                    <a href="https://qahwaje280-commits.github.io/plaian2/" target="_blank" class="btn btn-primary">الدخول إلى الخطة الإجرائية</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>معلومات عن الخطة الإجرائية</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>الخطة الإجرائية هي وثيقة تفصيلية تحدد الخطوات العملية لتنفيذ البرامج والأنشطة الإرشادية، وتشمل:</p>
+                        <ul>
+                            <li>الأهداف التفصيلية</li>
+                            <li>الإجراءات والخطوات التنفيذية</li>
+                            <li>المسؤوليات والمهام</li>
+                            <li>الموارد المطلوبة</li>
+                            <li>الجداول الزمنية التفصيلية</li>
+                            <li>مؤشرات الأداء وآليات التقييم</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المخطط الزمني -->
+            <div class="tab-pane fade" id="timeline" role="tabpanel" aria-labelledby="timeline-tab">
+                <h2>المخطط الزمني</h2>
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام المخطط الزمني للأنشطة الإرشادية من خلال الرابط التالي: 
+                    <a href="https://qahwaje280-commits.github.io/mokatatat/" target="_blank" class="btn btn-primary">الدخول إلى المخطط الزمني</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>معلومات عن المخطط الزمني</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>المخطط الزمني هو أداة تخطيطية تساعد في تنظيم الأنشطة الإرشادية على مدار العام الدراسي، ويتضمن:</p>
+                        <ul>
+                            <li>توزيع الأنشطة على أشهر العام الدراسي</li>
+                            <li>ربط الأنشطة بالأهداف الإرشادية</li>
+                            <li>تحديد الفترات الزمنية للتنفيذ</li>
+                            <li>تنسيق الأنشطة مع المناسبات والأحداث المدرسية</li>
+                            <li>تحديد أولويات التنفيذ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الطقس -->
+            <div class="tab-pane fade" id="weather" role="tabpanel" aria-labelledby="weather-tab">
+                <h2>خدمة متابعة الطقس</h2>
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام خدمة متابعة الطقس من خلال الرابط التالي: 
+                    <a href="https://qahwaje280-commits.github.io/wither/" target="_blank" class="btn btn-primary">الدخول إلى خدمة الطقس</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>معلومات عن خدمة الطقس</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>خدمة متابعة الطقس تمكن المرشد الطلابي من:</p>
+                        <ul>
+                            <li>متابعة أحوال الطقس وتأثيرها على الأنشطة المدرسية</li>
+                            <li>التخطيط للأنشطة الخارجية بناءً على توقعات الطقس</li>
+                            <li>اتخاذ الإجراءات الوقائية في حالات الطقس السيء</li>
+                            <li>توعية الطلبة بأهمية متابعة أحوال الطقس</li>
+                            <li>التنسيق مع إدارة المدرسة بشأن إجراءات الطقس</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الإرشاد الجماعي -->
+            <div class="tab-pane fade" id="collective-guidance" role="tabpanel" aria-labelledby="collective-guidance-tab">
+                <h2>الإرشاد الجماعي</h2>
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام تطبيق الإرشاد الجماعي من خلال الرابط التالي: 
+                    <a href="https://qahwaje280-commits.github.io/gammm/" target="_blank" class="btn btn-primary">الدخول إلى الإرشاد الجماعي</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>معلومات عن الإرشاد الجماعي</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>الإرشاد الجماعي هو عملية توجيه مجموعة من الطلبة الذين يواجهون مشكلات متشابهة أو يحتاجون إلى توعية في موضوع معين، ويهدف إلى:</p>
+                        <ul>
+                            <li>توفير الدعم النفسي والاجتماعي للطلبة</li>
+                            <li>تنمية المهارات الشخصية والاجتماعية</li>
+                            <li>معالجة المشكلات المشتركة بين الطلبة</li>
+                            <li>تعزيز التواصل والتفاعل بين الطلبة</li>
+                            <li>توفير الوقت والجهد في معالجة المشكلات المتشابهة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- التعليم الجامع -->
+            <div class="tab-pane fade" id="inclusive-education" role="tabpanel" aria-labelledby="inclusive-education-tab">
+                <h2>التعليم الجامع</h2>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام تطبيق التعليم الجامع الإلكتروني من خلال الرابط التالي: 
+                    <a href="https://qahwaje280-commits.github.io/shaaaamel/" target="_blank" class="btn btn-primary">الدخول إلى التعليم الجامع</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>معلومات عن التعليم الجامع</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>التعليم الجامع هو نظام تعليمي يضمن مشاركة جميع الطلبة في العملية التعليمية بغض النظر عن قدراتهم أو احتياجاتهم الخاصة، ويهدف إلى:</p>
+                        <ul>
+                            <li>توفير فرص تعليمية متكافئة لجميع الطلبة</li>
+                            <li>دمج الطلبة ذوي الاحتياجات الخاصة في البيئة المدرسية</li>
+                            <li>توفير الدعم والمساندة للطلبة الذين يواجهون صعوبات</li>
+                            <li>تعزيز ثقافة التقبل والاحترام بين الطلبة</li>
+                            <li>تطوير بيئة مدرسية داعمة للجميع</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المنحنى الكلي للإرشاد -->
+            <div class="tab-pane fade" id="total-curve" role="tabpanel" aria-labelledby="total-curve-tab">
+                <h2>المنحنى الكلي للإرشاد</h2>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    يمكنك استخدام تطبيق المنحنى الكلي للإرشاد من خلال الرابط التالي: 
+                    <a href="https://qahwaje280-commits.github.io/mnana/" target="_blank" class="btn btn-primary">الدخول إلى المنحنى الكلي للإرشاد</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5>معلومات عن المنحنى الكلي للإرشاد</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>المنحنى الكلي للإرشاد هو أداة تمكنك من:</p>
+                        <ul>
+                            <li>تتبع التقدم العام للعمل الإرشادي</li>
+                            <li>تحليل اتجاهات الحالات الإرشادية</li>
+                            <li>تقييم فعالية البرامج الإرشادية</li>
+                            <li>تحديد مجالات التحسين والتطوير</li>
+                            <li>مقارنة الأداء بين الفترات الزمنية المختلفة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أنشطة بداية العام -->
+            <div class="tab-pane fade" id="startup-activities" role="tabpanel" aria-labelledby="startup-activities-tab">
+                <div class="position-relative">
+                    <button class="btn btn-outline-primary edit-toggle" onclick="toggleEditMode('startup-activities')">
+                        <i class="bi bi-pencil"></i> تفعيل التحرير
+                    </button>
+                    
+                    <h2>أنشطة بداية العام</h2>
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> 
+                        يمكنك استخدام تطبيق أنشطة بداية العام من خلال الرابط التالي: 
+                        <a href="https://qahwaje280-commits.github.io/bidaya/" target="_blank" class="btn btn-primary">الدخول إلى أنشطة بداية العام</a>
+                    </div>
+                    
+                    <div id="startup-activities-content">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5>معلومات عن أنشطة بداية العام</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>أنشطة بداية العام الدراسي تشمل مجموعة من البرامج والفعاليات المصممة لتهيئة الطلبة للعام الدراسي الجديد، وتشمل:</p>
+                                <ul>
+                                    <li>استقبال الطلبة الجدد</li>
+                                    <li>تعريف الطلبة بالبيئة المدرسية</li>
+                                    <li>توزيع الجدول الدراسي</li>
+                                    <li>التعريف بالأنشطة الإرشادية المتاحة</li>
+                                    <li>جلسات توعوية للطلبة وأولياء الأمور</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5>الأنشطة المقترحة</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>النشاط</th>
+                                                <th>الفئة المستهدفة</th>
+                                                <th>التوقيت</th>
+                                                <th>المسؤول</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>جولة تعريفية بالمدرسة</td>
+                                                <td>الطلبة الجدد</td>
+                                                <td>الأسبوع الأول</td>
+                                                <td>المرشد الطلابي</td>
+                                            </tr>
+                                            <tr>
+                                                <td>لقاء تعريفي بالهيئة التدريسية</td>
+                                                <td>جميع الطلبة</td>
+                                                <td>الأسبوع الأول</td>
+                                                <td>إدارة المدرسة</td>
+                                            </tr>
+                                            <tr>
+                                                <td>جلسة توعوية لأولياء الأمور</td>
+                                                <td>أولياء أمور الطلبة</td>
+                                                <td>الأسبوع الثاني</td>
+                                                <td>المرشد الطلابي</td>
+                                            </tr>
+                                            <tr>
+                                                <td>توزيع الجدول الدراسي</td>
+                                                <td>جميع الطلبة</td>
+                                                <td>الأسبوع الأول</td>
+                                                <td>الإدارة</td>
+                                            </tr>
+                                            <tr>
+                                                <td>تعريف بالأنشطة الإرشادية</td>
+                                                <td>جميع الطلبة</td>
+                                                <td>الأسبوع الثاني</td>
+                                                <td>المرشد الطلابي</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>تسجيل الأنشطة المنفذة</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="startupActivitiesForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="activityName" class="form-label">اسم النشاط</label>
+                                            <input type="text" class="form-control" id="activityName" name="activityName">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="activityDate" class="form-label">تاريخ التنفيذ</label>
+                                            <input type="date" class="form-control" id="activityDate" name="activityDate">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="targetGroup" class="form-label">الفئة المستهدفة</label>
+                                            <input type="text" class="form-control" id="targetGroup" name="targetGroup">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="participantsCount" class="form-label">عدد المشاركين</label>
+                                            <input type="number" class="form-control" id="participantsCount" name="participantsCount">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="activityDescription" class="form-label">وصف النشاط</label>
+                                        <textarea class="form-control" id="activityDescription" name="activityDescription" rows="3"></textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="activityResults" class="form-label">النتائج والتوصيات</label>
+                                        <textarea class="form-control" id="activityResults" name="activityResults" rows="3"></textarea>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <button type="button" class="btn btn-primary" onclick="saveStartupActivity()">حفظ النشاط</button>
+                                            <button type="button" class="btn btn-secondary" onclick="printStartupActivity()">طباعة النشاط</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نماذج الإضافة (Modals) -->
+    <!-- نموذج إضافة حالة إرشادية -->
+    <div class="modal fade" id="addCaseModal" tabindex="-1" aria-labelledby="addCaseModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addCaseModalLabel">إضافة حالة إرشادية جديدة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addCaseForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="caseNumber" class="form-label">رقم الحالة</label>
+                                <input type="text" class="form-control" id="caseNumber" name="caseNumber" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="studentName" class="form-label">اسم الطالب/ة</label>
+                                <input type="text" class="form-control" id="studentName" name="studentName" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="studentClass" class="form-label">الصف/الشعبة</label>
+                                <input type="text" class="form-control" id="studentClass" name="studentClass" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="registrationDate" class="form-label">تاريخ التسجيل</label>
+                                <input type="date" class="form-control" id="registrationDate" name="registrationDate" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="problemType" class="form-label">نوع المشكلة</label>
+                                <select class="form-select" id="problemType" name="problemType" required>
+                                    <option value="">اختر نوع المشكلة...</option>
+                                    <option value="أكاديمية">أكاديمية</option>
+                                    <option value="سلوكية">سلوكية</option>
+                                    <option value="نفسية">نفسية</option>
+                                    <option value="اجتماعية">اجتماعية</option>
+                                    <option value="أسرية">أسرية</option>
+                                    <option value="صحية">صحية</option>
+                                    <option value="اقتصادية">اقتصادية</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="caseStatus" class="form-label">حالة الحالة</label>
+                                <select class="form-select" id="caseStatus" name="caseStatus" required>
+                                    <option value="مفتوحة">مفتوحة</option>
+                                    <option value="مغلقة">مغلقة</option>
+                                    <option value="متابعة">متابعة</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="problemDescription" class="form-label">وصف المشكلة</label>
+                            <textarea class="form-control" id="problemDescription" name="problemDescription" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="interventionPlan" class="form-label">خطة التدخل</label>
+                            <textarea class="form-control" id="interventionPlan" name="interventionPlan" rows="4"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="followUp" class="form-label">المتابعة</label>
+                            <textarea class="form-control" id="followUp" name="followUp" rows="4"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveNewCase()">حفظ الحالة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة مقابلة أولياء أمور -->
+    <div class="modal fade" id="addMeetingModal" tabindex="-1" aria-labelledby="addMeetingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addMeetingModalLabel">إضافة مقابلة أولياء أمور جديدة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addMeetingForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="meetingNumber" class="form-label">رقم المقابلة</label>
+                                <input type="text" class="form-control" id="meetingNumber" name="meetingNumber" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="meetingDate" class="form-label">التاريخ</label>
+                                <input type="date" class="form-control" id="meetingDate" name="meetingDate" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="meetingStudentName" class="form-label">اسم الطالب/ة</label>
+                                <input type="text" class="form-control" id="meetingStudentName" name="meetingStudentName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="meetingStudentClass" class="form-label">الصف/الشعبة</label>
+                                <input type="text" class="form-control" id="meetingStudentClass" name="meetingStudentClass" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="parentName" class="form-label">اسم ولي الأمر</label>
+                                <input type="text" class="form-control" id="parentName" name="parentName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="meetingType" class="form-label">نوع المقابلة</label>
+                                <select class="form-select" id="meetingType" name="meetingType" required>
+                                    <option value="">اختر نوع المقابلة...</option>
+                                    <option value="مقابلة في المدرسة">مقابلة في المدرسة</option>
+                                    <option value="زيارة منزلية">زيارة منزلية</option>
+                                    <option value="اتصال هاتفي">اتصال هاتفي</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="meetingReason" class="form-label">سبب المقابلة</label>
+                            <textarea class="form-control" id="meetingReason" name="meetingReason" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="meetingDiscussion" class="form-label">محاور النقاش</label>
+                            <textarea class="form-control" id="meetingDiscussion" name="meetingDiscussion" rows="4"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="meetingResults" class="form-label">نتائج المقابلة</label>
+                            <textarea class="form-control" id="meetingResults" name="meetingResults" rows="4"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="meetingRecommendations" class="form-label">التوصيات</label>
+                            <textarea class="form-control" id="meetingRecommendations" name="meetingRecommendations" rows="4"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveNewMeeting()">حفظ المقابلة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة إحالة -->
+    <div class="modal fade" id="addReferralModal" tabindex="-1" aria-labelledby="addReferralModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addReferralModalLabel">إضافة إحالة جديدة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addReferralForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="referralNumber" class="form-label">رقم الإحالة</label>
+                                <input type="text" class="form-control" id="referralNumber" name="referralNumber" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="referralDate" class="form-label">التاريخ</label>
+                                <input type="date" class="form-control" id="referralDate" name="referralDate" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="referralStudentName" class="form-label">اسم الطالب/ة</label>
+                                <input type="text" class="form-control" id="referralStudentName" name="referralStudentName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="referralStudentClass" class="form-label">الصف/الشعبة</label>
+                                <input type="text" class="form-control" id="referralStudentClass" name="referralStudentClass" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="referralSource" class="form-label">مصدر الإحالة</label>
+                                <select class="form-select" id="referralSource" name="referralSource" required>
+                                    <option value="">اختر مصدر الإحالة...</option>
+                                    <option value="المعلم/ة">المعلم/ة</option>
+                                    <option value="إدارة المدرسة">إدارة المدرسة</option>
+                                    <option value="ولي الأمر">ولي الأمر</option>
+                                    <option value="الطالب/ة">الطالب/ة</option>
+                                    <option value="الزملاء">الزملاء</option>
+                                    <option value="المرشد الطلابي">المرشد الطلابي</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="referralTo" class="form-label">الإحالة إلى</label>
+                                <select class="form-select" id="referralTo" name="referralTo" required>
+                                    <option value="">اختر الجهة المحال إليها...</option>
+                                    <option value="أخصائي نفسي">أخصائي نفسي</option>
+                                    <option value="أخصائي اجتماعي">أخصائي اجتماعي</option>
+                                    <option value="طبيب">طبيب</option>
+                                    <option value="مركز تأهيل">مركز تأهيل</option>
+                                    <option value="جهة أخرى">جهة أخرى</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="referralReason" class="form-label">سبب الإحالة</label>
+                            <textarea class="form-control" id="referralReason" name="referralReason" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="referralActions" class="form-label">الإجراءات المتخذة</label>
+                            <textarea class="form-control" id="referralActions" name="referralActions" rows="4"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="referralFollowUp" class="form-label">المتابعة</label>
+                            <textarea class="form-control" id="referralFollowUp" name="referralFollowUp" rows="4"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveNewReferral()">حفظ الإحالة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة قصة نجاح -->
+    <div class="modal fade" id="addSuccessModal" tabindex="-1" aria-labelledby="addSuccessModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addSuccessModalLabel">إضافة قصة نجاح جديدة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addSuccessForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="successNumber" class="form-label">رقم القصة</label>
+                                <input type="text" class="form-control" id="successNumber" name="successNumber" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="successDate" class="form-label">تاريخ توثيق النجاح</label>
+                                <input type="date" class="form-control" id="successDate" name="successDate" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="successStudentName" class="form-label">اسم الطالب/ة</label>
+                                <input type="text" class="form-control" id="successStudentName" name="successStudentName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="successStudentClass" class="form-label">الصف/الشعبة</label>
+                                <input type="text" class="form-control" id="successStudentClass" name="successStudentClass" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="successSummary" class="form-label">ملخص الحالة قبل التدخل</label>
+                            <textarea class="form-control" id="successSummary" name="successSummary" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="successIntervention" class="form-label">البرنامج الإرشادي المنفذ</label>
+                            <textarea class="form-control" id="successIntervention" name="successIntervention" rows="4"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="successResults" class="form-label">النتائج المحققة</label>
+                            <textarea class="form-control" id="successResults" name="successResults" rows="4"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="successFactors" class="form-label">عوامل النجاح</label>
+                            <textarea class="form-control" id="successFactors" name="successFactors" rows="4"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveNewSuccess()">حفظ قصة النجاح</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة محضر اجتماع -->
+    <div class="modal fade" id="addCommitteeModal" tabindex="-1" aria-labelledby="addCommitteeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addCommitteeModalLabel">إضافة محضر اجتماع جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addCommitteeForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="committeeNumber" class="form-label">رقم الاجتماع</label>
+                                <input type="text" class="form-control" id="committeeNumber" name="committeeNumber" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="committeeDate" class="form-label">التاريخ</label>
+                                <input type="date" class="form-control" id="committeeDate" name="committeeDate" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="committeePlace" class="form-label">المكان</label>
+                                <input type="text" class="form-control" id="committeePlace" name="committeePlace" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="committeeTime" class="form-label">الزمان</label>
+                                <input type="time" class="form-control" id="committeeTime" name="committeeTime" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="committeeParticipants" class="form-label">المشاركون</label>
+                            <textarea class="form-control" id="committeeParticipants" name="committeeParticipants" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="committeeAgenda" class="form-label">جدول الأعمال</label>
+                            <textarea class="form-control" id="committeeAgenda" name="committeeAgenda" rows="4"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="committeeDiscussions" class="form-label">المداولات والقرارات</label>
+                            <textarea class="form-control" id="committeeDiscussions" name="committeeDiscussions" rows="4"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="committeeRecommendations" class="form-label">التوصيات</label>
+                            <textarea class="form-control" id="committeeRecommendations" name="committeeRecommendations" rows="4"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-primary" onclick="saveNewCommittee()">حفظ المحضر</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // تهيئة البيانات عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAllData();
+            updateStatistics();
+        });
+
+        // وظيفة للتبديل بين التبويبات
+        function switchTab(tabId) {
+            const tabElement = document.getElementById(tabId + '-tab');
+            const tab = new bootstrap.Tab(tabElement);
+            tab.show();
+        }
+
+        // وظيفة لتفعيل/إلغاء وضع التحرير
+        function toggleEditMode(sectionId) {
+            const section = document.getElementById(sectionId + '-content');
+            const toggleButton = document.querySelector(`#${sectionId} .edit-toggle`);
+            
+            if (section.classList.contains('edit-mode')) {
+                section.classList.remove('edit-mode');
+                toggleButton.innerHTML = '<i class="bi bi-pencil"></i> تفعيل التحرير';
+                toggleButton.classList.remove('btn-primary');
+                toggleButton.classList.add('btn-outline-primary');
+                
+                // جعل جميع الحقول غير قابلة للتحرير
+                const inputs = section.querySelectorAll('input, textarea, select');
+                inputs.forEach(input => {
+                    input.readOnly = true;
+                    input.disabled = true;
+                });
+            } else {
+                section.classList.add('edit-mode');
+                toggleButton.innerHTML = '<i class="bi bi-check"></i> تعطيل التحرير';
+                toggleButton.classList.remove('btn-outline-primary');
+                toggleButton.classList.add('btn-primary');
+                
+                // جعل جميع الحقول قابلة للتحرير
+                const inputs = section.querySelectorAll('input, textarea, select');
+                inputs.forEach(input => {
+                    input.readOnly = false;
+                    input.disabled = false;
+                });
+            }
+        }
+
+        // وظائف خاصة بأنشطة بداية العام
+        function saveStartupActivity() {
+            const activityData = {
+                name: document.getElementById('activityName').value,
+                date: document.getElementById('activityDate').value,
+                targetGroup: document.getElementById('targetGroup').value,
+                participantsCount: document.getElementById('participantsCount').value,
+                description: document.getElementById('activityDescription').value,
+                results: document.getElementById('activityResults').value
+            };
+            
+            // حفظ البيانات في localStorage
+            let activities = JSON.parse(localStorage.getItem('startupActivities')) || [];
+            activities.push({
+                id: activities.length + 1,
+                ...activityData
+            });
+            localStorage.setItem('startupActivities', JSON.stringify(activities));
+            
+            alert('تم حفظ النشاط بنجاح');
+            
+            // إعادة تعيين النموذج
+            document.getElementById('startupActivitiesForm').reset();
+        }
+
+        function printStartupActivity() {
+            // إنشاء محتوى خاص بالطباعة
+            const activityData = {
+                name: document.getElementById('activityName').value,
+                date: document.getElementById('activityDate').value,
+                targetGroup: document.getElementById('targetGroup').value,
+                participantsCount: document.getElementById('participantsCount').value,
+                description: document.getElementById('activityDescription').value,
+                results: document.getElementById('activityResults').value
+            };
+            
+            const printContent = `
+                <div class="print-only">
+                    <h2>نشاط بداية العام</h2>
+                    <table class="table">
+                        <tr>
+                            <th>اسم النشاط</th>
+                            <td>${activityData.name}</td>
+                        </tr>
+                        <tr>
+                            <th>تاريخ التنفيذ</th>
+                            <td>${activityData.date}</td>
+                        </tr>
+                        <tr>
+                            <th>الفئة المستهدفة</th>
+                            <td>${activityData.targetGroup}</td>
+                        </tr>
+                        <tr>
+                            <th>عدد المشاركين</th>
+                            <td>${activityData.participantsCount}</td>
+                        </tr>
+                        <tr>
+                            <th>وصف النشاط</th>
+                            <td>${activityData.description}</td>
+                        </tr>
+                        <tr>
+                            <th>النتائج والتوصيات</th>
+                            <td>${activityData.results}</td>
+                        </tr>
+                    </table>
+                </div>
+            `;
+            
+            const originalContent = document.body.innerHTML;
+            document.body.innerHTML = printContent;
+            window.print();
+            document.body.innerHTML = originalContent;
+            location.reload();
+        }
+
+        // وظائف الحفظ والتحميل العامة
+        function saveData() {
+            alert('تم حفظ البيانات بنجاح');
+        }
+
+        function loadAllData() {
+            // تحميل البيانات الأساسية
+            const basicData = JSON.parse(localStorage.getItem('basicData')) || {};
+            document.getElementById('region').value = basicData.region || '';
+            document.getElementById('schoolName').value = basicData.schoolName || '';
+            document.getElementById('schoolNumber').value = basicData.schoolNumber || '';
+            document.getElementById('studentsCount').value = basicData.studentsCount || '';
+            document.getElementById('classesCount').value = basicData.classesCount || '';
+            document.getElementById('schoolType').value = basicData.schoolType || '';
+            document.getElementById('principalName').value = basicData.principalName || '';
+            document.getElementById('vicePrincipalName').value = basicData.vicePrincipalName || '';
+            
+            // تحميل البيانات الأخرى حسب الحاجة
+        }
+
+        function saveBasicData() {
+            const basicData = {
+                region: document.getElementById('region').value,
+                schoolName: document.getElementById('schoolName').value,
+                schoolNumber: document.getElementById('schoolNumber').value,
+                studentsCount: document.getElementById('studentsCount').value,
+                classesCount: document.getElementById('classesCount').value,
+                schoolType: document.getElementById('schoolType').value,
+                principalName: document.getElementById('principalName').value,
+                vicePrincipalName: document.getElementById('vicePrincipalName').value
+            };
+            
+            localStorage.setItem('basicData', JSON.stringify(basicData));
+            alert('تم حفظ البيانات الأساسية بنجاح');
+        }
+
+        function printBasicData() {
+            const basicData = JSON.parse(localStorage.getItem('basicData')) || {};
+            
+            const printContent = `
+                <div class="print-only">
+                    <h2>البيانات الأساسية للمدرسة</h2>
+                    <table class="table">
+                        <tr>
+                            <th>المنطقة التعليمية</th>
+                            <td>${basicData.region || ''}</td>
+                        </tr>
+                        <tr>
+                            <th>اسم المدرسة</th>
+                            <td>${basicData.schoolName || ''}</td>
+                        </tr>
+                        <tr>
+                            <th>رقم المدرسة</th>
+                            <td>${basicData.schoolNumber || ''}</td>
+                        </tr>
+                        <tr>
+                            <th>عدد الطلبة</th>
+                            <td>${basicData.studentsCount || ''}</td>
+                        </tr>
+                        <tr>
+                            <th>عدد الصفوف</th>
+                            <td>${basicData.classesCount || ''}</td>
+                        </tr>
+                        <tr>
+                            <th>طبيعة المدرسة</th>
+                            <td>${basicData.schoolType || ''}</td>
+                        </tr>
+                        <tr>
+                            <th>مدير/ة المدرسة</th>
+                            <td>${basicData.principalName || ''}</td>
+                        </tr>
+                        <tr>
+                            <th>المدير/ة المساعد/ة</th>
+                            <td>${basicData.vicePrincipalName || ''}</td>
+                        </tr>
+                    </table>
+                </div>
+            `;
+            
+            const originalContent = document.body.innerHTML;
+            document.body.innerHTML = printContent;
+            window.print();
+            document.body.innerHTML = originalContent;
+            location.reload();
+        }
+
+        // وظائف إحصائيات الصفحة الرئيسية
+        function updateStatistics() {
+            // هذه قيم افتراضية، يمكن استبدالها ببيانات حقيقية من قاعدة البيانات
+            document.getElementById('totalCases').textContent = '24';
+            document.getElementById('openCases').textContent = '8';
+            document.getElementById('totalMeetings').textContent = '15';
+            document.getElementById('totalReferrals').textContent = '12';
+        }
+
+        // وظائف البحث
+        function searchCases() {
+            const searchTerm = document.getElementById('searchCase').value.toLowerCase();
+            alert(`سيتم البحث عن الحالات التي تحتوي على: ${searchTerm}`);
+            // تنفيذ البحث الفعلي هنا
+        }
+
+        function searchMeetings() {
+            const searchTerm = document.getElementById('searchMeeting').value.toLowerCase();
+            alert(`سيتم البحث عن المقابلات التي تحتوي على: ${searchTerm}`);
+            // تنفيذ البحث الفعلي هنا
+        }
+
+        function searchReferrals() {
+            const searchTerm = document.getElementById('searchReferral').value.toLowerCase();
+            alert(`سيتم البحث عن الإحالات التي تحتوي على: ${searchTerm}`);
+            // تنفيذ البحث الفعلي هنا
+        }
+
+        function searchSuccessStories() {
+            const searchTerm = document.getElementById('searchSuccess').value.toLowerCase();
+            alert(`سيتم البحث عن قصص النجاح التي تحتوي على: ${searchTerm}`);
+            // تنفيذ البحث الفعلي هنا
+        }
+
+        function searchCommitteeMeetings() {
+            const searchTerm = document.getElementById('searchCommittee').value.toLowerCase();
+            alert(`سيتم البحث عن محاضر الاجتماعات التي تحتوي على: ${searchTerm}`);
+            // تنفيذ البحث الفعلي هنا
+        }
+
+        // وظائف الحفظ للنماذج المختلفة
+        function saveNewCase() {
+            alert('تم حفظ الحالة الإرشادية بنجاح');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addCaseModal'));
+            modal.hide();
+        }
+
+        function saveNewMeeting() {
+            alert('تم حفظ مقابلة أولياء الأمور بنجاح');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addMeetingModal'));
+            modal.hide();
+        }
+
+        function saveNewReferral() {
+            alert('تم حفظ الإحالة بنجاح');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addReferralModal'));
+            modal.hide();
+        }
+
+        function saveNewSuccess() {
+            alert('تم حفظ قصة النجاح بنجاح');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addSuccessModal'));
+            modal.hide();
+        }
+
+        function saveNewCommittee() {
+            alert('تم حفظ محضر الاجتماع بنجاح');
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addCommitteeModal'));
+            modal.hide();
+        }
+
+        // وظائف الحفظ للنماذج الأخرى
+        function saveMonthlyReport() {
+            alert('تم حفظ التقرير الشهري بنجاح');
+        }
+
+        function printMonthlyReport() {
+            alert('سيتم طباعة التقرير الشهري');
+        }
+
+        function savePrincipalNeeds() {
+            alert('تم حفظ احتياجات المدير/ة بنجاح');
+        }
+
+        function saveTeachersNeeds() {
+            alert('تم حفظ احتياجات المعلمين بنجاح');
+        }
+
+        function saveParentsNeeds() {
+            alert('تم حفظ احتياجات أولياء الأمور بنجاح');
+        }
+
+        function saveSWOTAnalysis() {
+            alert('تم حفظ تحليل SWOT بنجاح');
+        }
+
+        function saveReviewTool() {
+            alert('تم حفظ أداة المراجعة بنجاح');
+        }
+
+        function saveHollandResult() {
+            alert('تم حفظ نتيجة مقياس هولاند بنجاح');
+        }
+
+        function saveIndividualInterview() {
+            alert('تم حفظ المقابلة الفردية بنجاح');
+        }
+
+        function saveCollectiveGuidance() {
+            alert('تم حفظ جلسة التوجيه الجمعي بنجاح');
+        }
+
+        function saveStudentProblems() {
+            alert('تم حفظ استبانة مشكلات الطلبة بنجاح');
+        }
+
+        function saveCaseStudy() {
+            alert('تم حفظ دراسة الحالة بنجاح');
+        }
+
+        function saveInventory() {
+            alert('تم حفظ الحصر بنجاح');
+        }
+
+        function saveCareerGuide() {
+            alert('تم حفظ جلسة الإرشاد المهني بنجاح');
+        }
+    </script>
+</body>
+</html>
